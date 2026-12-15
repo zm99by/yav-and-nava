@@ -104,9 +104,10 @@ Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, 
 one branch per task (`task/00-scaffold`), PR into `main`.
 
 ## Current progress
-- Task #0 (scaffold script): ASSIGNED, not yet reviewed.
+- Task #0 (scaffold script): PASSED review on 2026-12-15 (branch `task/00-scaffold`).
+  Remaining for the user: commit and open the PR into `main` (Squash and merge).
 - Task #1 (13 creatures as dicts in `src/yavnava/cards.py`, printed in a loop as
-  `Балотнік (2) 1/4 — <lore>`): ASSIGNED, after #0.
+  `Балотнік (2) 1/4 — <lore>`): ASSIGNED, starts after the #0 PR is merged.
 
 ## Start of every session
 1. Run `git status` and `git log --oneline -10` and look at the repo tree.

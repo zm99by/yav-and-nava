@@ -1,5 +1,5 @@
 from pathlib import Path
-# Folder create
+# Folders create
 script = Path(__file__)
 root = script.parent.parent
 docs = root / "docs"
@@ -11,19 +11,20 @@ design = docs / "design.md"
 bestiary = docs / "bestiary.md"
 readme = root / "README.md"
 init = src / "__init__.py"
-start_files = { design: "# Design\n", bestiary: "# Bestiary — creatures and their myths\n", readme: "# Yav and Nava\n", init: ""}
+start_files = { design: "# Design\n", bestiary: "# Bestiary, creatures and their myths\n", readme: "# Yav and Nava\n", init: ""}
 
 
 def create_folders(folders):
     for folder in folders:
         folder.mkdir(exist_ok=True, parents=True)
 
+
 def create_files(files):
     for name, value in files.items():
         if name.exists():
             print("skipped", name)
         else:
-            name.write_text(value)
+            name.write_text(value, encoding="UTF-8")
             print("created", name)
 
 

@@ -1,1 +1,1 @@
-# Info
+# Bestiary, creatures and their myths

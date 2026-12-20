@@ -106,8 +106,15 @@ one branch per task (`task/00-scaffold`), PR into `main`.
 ## Current progress
 - Task #0 (scaffold script): PASSED review on 2026-12-15 (branch `task/00-scaffold`).
   Remaining for the user: commit and open the PR into `main` (Squash and merge).
-- Task #1 (13 creatures as dicts in `src/yavnava/cards.py`, printed in a loop as
-  `Балотнік (2) 1/4 — <lore>`): ASSIGNED, starts after the #0 PR is merged.
+- Task #1 (branch `task/01-creatures`): ASSIGNED. Describe the MVP starter set as Python dicts
+  in `src/yavnava/cards.py`: 10 Yav cards, 10 Nava cards, 3 neutral (creatures AND spells;
+  spells have no atk/hp).
+  - Keys at least: `name`, `faction`, `card_type`, `cost`, `atk`, `hp`, `text`, `lore`.
+  - Print each card in a loop, e.g. `Балотнік (2) 1/3 — Ахова`; spells without atk/hp,
+    e.g. `Пеўні крык (2) — Наступае дзень. Возьми карту.`
+  - Bonus: print only one faction; count cards per mana cost.
+  - Review question: how did I handle missing atk/hp for spells, and what is awkward about it?
+  - The user pastes the card tables from the design doc when needed.
 
 ## Start of every session
 1. Run `git status` and `git log --oneline -10` and look at the repo tree.

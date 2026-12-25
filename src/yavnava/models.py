@@ -1,25 +1,23 @@
 from cards import cards
 
-class Spell():
+class Card():
     def __init__(self, name, faction, cost, text, lore):
         self.name = name
         self.faction = faction
         self.cost = cost
         self.text = text
         self.lore = lore
+
+class Spell(Card):
     def info(self):
         return f'{self.name} ({self.cost}) — {self.text}'
 
-class Creature():
+class Creature(Card):
     def __init__(self, name, faction, kind, cost, atk, hp, text, lore):
-        self.name = name
+        super().__init__(name, faction, cost, text, lore)
         self.atk = atk
         self.hp = hp
-        self.faction = faction
         self.kind = kind
-        self.cost = cost
-        self.text = text
-        self.lore = lore
 
     def info(self):
         return f'{self.name} [{self.kind}] ({self.cost}) {self.atk}/{self.hp} — {self.text}'

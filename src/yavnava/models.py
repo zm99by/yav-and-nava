@@ -22,29 +22,19 @@ class Creature(Card):
     def info(self):
         return f'{self.name} [{self.kind}] ({self.cost}) {self.atk}/{self.hp} — {self.text}'
 
-balotnik_card = cards[15]
-piewny_krik_card = cards[0]
+def make_card(card):
+    if card["card_type"] == "істота":
+        capture = Creature(card["name"], card["faction"], card["kind"], card["cost"], card["atk"], card["hp"], card["text"], card["lore"])
+        return capture
+    elif card["card_type"] == "заклён":
+        spell = Spell(card["name"], card["faction"], card["cost"], card["text"], card["lore"])
+        return spell
+    else:
+        raise ValueError(f" {card['name']} has wrong card_type {card['card_type']}")
 
-balotnik = Creature(
-    name=balotnik_card["name"],
-    faction=balotnik_card["faction"],
-    kind=balotnik_card["kind"],
-    cost=balotnik_card["cost"],
-    atk=balotnik_card["atk"],
-    hp=balotnik_card["hp"],
-    text=balotnik_card["text"],
-    lore=balotnik_card["lore"],
-)
+deck = []
+for card in cards:
+    deck.append(make_card(card))
 
-piewny_krik = Spell(
-    name=piewny_krik_card["name"],
-    faction=piewny_krik_card["faction"],
-    cost=piewny_krik_card["cost"],
-    text=piewny_krik_card["text"],
-    lore=piewny_krik_card["lore"],
-)
-
-cards_list = [balotnik, piewny_krik]
-
-for card in cards_list:
+for card in deck:
     print(card.info())

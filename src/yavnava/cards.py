@@ -24,10 +24,12 @@ cards = [
   {"name": "Цмок",               "faction": "нейтральная", "card_type": "істота", "kind": "дракон", "cost": 8,"atk": 7, "hp": 7,"text": "Ахова. Пры выхадзе: вазьмі 2 карты. Легендарная.", "lore": "Змей спіць на заклятых скарбах"},
 ]
 
-for card in cards:
-    if card["card_type"] == "істота":
-        print(f'{card["name"]} [{card["kind"]}] ({card["cost"]}) {card["atk"]}/{card["hp"]} — {card["text"]}')
-    elif card["card_type"] == "заклён":
-        print(f'{card["name"]} ({card["cost"]}) — {card["text"]}')
-    else:
-        print(f'{card["card_type"]} - is wrong!!!')
+if __name__ == "__main__":
+
+    for card in cards:
+        if card["card_type"] == "істота":
+            print(f'{card["name"]} [{card["kind"]}] ({card["cost"]}) {card["atk"]}/{card["hp"]} — {card["text"]}')
+        elif card["card_type"] == "заклён":
+            print(f'{card["name"]} ({card["cost"]}) — {card["text"]}')
+        else:
+            print(f'{card["card_type"]} - is wrong!!!')

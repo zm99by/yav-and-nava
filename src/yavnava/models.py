@@ -36,5 +36,5 @@ deck = []
 for card in cards:
     deck.append(make_card(card))
 
-for card in deck:
-    print(card.info())
+# for card in deck:
+#     print(card.info())

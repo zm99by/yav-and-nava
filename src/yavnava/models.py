@@ -23,6 +23,16 @@ class Creature(Card):
     def info(self):
         return f'{self.name} [{self.kind}] ({self.cost}) {self.atk}/{self.hp} — {self.text}'
 
+    def take_damage(self, damage):
+        self.hp = self.hp - damage
+
+    def attack(self, other):
+        other.take_damage(self.atk)
+        self.take_damage(other.atk)
+
+    def is_alive(self):
+        return self.hp > 0
+
 def make_card(card):
     if card["card_type"] == "істота":
         capture = Creature(card["name"], card["faction"], card["kind"], card["cost"], card["atk"], card["hp"], card["text"], card["lore"], card["in_deck"])

@@ -4,7 +4,7 @@ from models import make_card
 
 def make_deck(faction):
     deck = []
-    if faction not in ("Нава", "Яў", "нейтральная"):
+    if faction not in ("Нава", "Яў"):
         raise ValueError(f"няма такой фракцыі: {faction}")
     for card in cards:
         if card["in_deck"] == True and (card["faction"] == faction or card["faction"] == "нейтральная"):

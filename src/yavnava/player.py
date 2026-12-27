@@ -1,6 +1,7 @@
 from deck import make_deck
 from starter_decks import DECKS
 from deck import check_deck
+from models import Creature
 
 class Player:
     def __init__(self, name, faction):
@@ -29,11 +30,8 @@ class Player:
         if card.cost <= self.mana:
             self.mana -= card.cost
             self.hand.remove(card)
-            self.board.append(card)
-
-
-
-
+            if isinstance(card,Creature):
+                self.board.append(card)
 
 if __name__ == "__main__":
     vova = Player("Вова", "Яў")
@@ -47,3 +45,7 @@ if __name__ == "__main__":
 
     print("Вова:", len(vova.deck), len(vova.hand))
     print("Ніна:", len(nina.deck), len(nina.hand))
+
+    vova.mana = 10
+    vova.play_card(vova.hand[0])
+    print(len(vova.hand), len(vova.board))

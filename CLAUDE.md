@@ -104,17 +104,15 @@ Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, 
 one branch per task (`task/00-scaffold`), PR into `main`.
 
 ## Current progress
-- Task #0 (scaffold script): PASSED review on 2026-12-15 (branch `task/00-scaffold`).
-  Remaining for the user: commit and open the PR into `main` (Squash and merge).
-- Task #1 (branch `task/01-creatures`): ASSIGNED. Describe the MVP starter set as Python dicts
-  in `src/yavnava/cards.py`: 10 Yav cards, 10 Nava cards, 3 neutral (creatures AND spells;
-  spells have no atk/hp).
-  - Keys at least: `name`, `faction`, `card_type`, `cost`, `atk`, `hp`, `text`, `lore`.
-  - Print each card in a loop, e.g. `Балотнік (2) 1/3 — Ахова`; spells without atk/hp,
-    e.g. `Пеўні крык (2) — Наступае дзень. Возьми карту.`
-  - Bonus: print only one faction; count cards per mana cost.
-  - Review question: how did I handle missing atk/hp for spells, and what is awkward about it?
-  - The user pastes the card tables from the design doc when needed.
+- Tasks #0–#7: PASSED review, merged into `main` (scaffold, card data, classes, inheritance,
+  `make_card`, combat, deck, `Player`).
+- Task #9 (starter decks): PASSED review, merged on 2026-12-27 (PR #13).
+  Starter decks, `find_card`, `make_deck(deck_list)`, `check_deck(deck_list, faction)`, 8 pytest tests.
+- Next: replace "Легендарная" with "Заклятая" in the card texts (`cards.py`, `docs/card-design.md`).
+- Task #8 (branch `task/08-play-card`): PAUSED. Mana, then playing cards from hand.
+  The draft is in `git stash` ("wip: mana").
+- Run tests with `pytest` from the repo root (virtual environment in `.venv`).
+- Session history and open questions: `docs/devlog.md`.
 
 ## Start of every session
 1. Run `git status` and `git log --oneline -10` and look at the repo tree.

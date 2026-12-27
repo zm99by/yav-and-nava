@@ -8,8 +8,15 @@ class Player:
         self.faction = faction
         self.hp = 30
         self.hand = []
+        self.max_mana = 0
+        self.mana = 0
         check_deck(DECKS[faction], faction)
         self.deck = make_deck(DECKS[faction])
+
+    def start_turn(self):
+        if self.max_mana < 10:
+            self.max_mana += 1
+        self.mana = self.max_mana
 
     def draw_card(self):
         if len(self.deck) > 0:

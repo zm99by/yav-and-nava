@@ -108,9 +108,10 @@ one branch per task (`task/00-scaffold`), PR into `main`.
   `make_card`, combat, deck, `Player`).
 - Task #9 (starter decks): PASSED review, merged on 2026-12-27 (PR #13).
   Starter decks, `find_card`, `make_deck(deck_list)`, `check_deck(deck_list, faction)`, 8 pytest tests.
-- Next: replace "Легендарная" with "Заклятая" in the card texts (`cards.py`, `docs/card-design.md`).
-- Task #8 (branch `task/08-play-card`): PAUSED. Mana, then playing cards from hand.
-  The draft is in `git stash` ("wip: mana").
+- Task #10 ("Легендарная" renamed to "Заклятая"): merged on 2026-12-27 (PR #14).
+- Task #8 (branch `task/08-play-card`): PASSED review on 2026-12-27.
+  `start_turn`, `play_card`, `board` (max 6 creatures), 2 mana tests (10 tests in total).
+- Next: a test for `play_card`, then attacking the hero and winning at 0 HP, then a full turn.
 - Run tests with `pytest` from the repo root (virtual environment in `.venv`).
 - Session history and open questions: `docs/devlog.md`.
 

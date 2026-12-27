@@ -12,6 +12,7 @@ class Player:
         self.mana = 0
         check_deck(DECKS[faction], faction)
         self.deck = make_deck(DECKS[faction])
+        self.board = []
 
     def start_turn(self):
         if self.max_mana < 10:
@@ -27,6 +28,8 @@ class Player:
     def play_card(self, card):
         if card.cost <= self.mana:
             self.mana -= card.cost
+            self.hand.remove(card)
+            self.board.append(card)
 
 
 

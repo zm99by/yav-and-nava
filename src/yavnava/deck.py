@@ -1,20 +1,25 @@
 import random
 from cards import cards
 from models import make_card
+from starter_decks import DECKS
 
-def make_deck(faction):
-    deck = []
-    if faction not in ("Нава", "Яў"):
-        raise ValueError(f"няма такой фракцыі: {faction}")
+def find_card(card_name):
     for card in cards:
-        if card["in_deck"] == True and (card["faction"] == faction or card["faction"] == "нейтральная"):
-            deck.append(make_card(card))
-            if not card["legend"]:
-                deck.append(make_card(card))
+        if card["name"] == card_name:
+            return card
+
+def make_deck(deck_list):
+    deck = []
+    for item, count in deck_list.items():
+        card = find_card(item)
+        for i in range (count):
+            new_card = make_card(card)
+            deck.append(new_card)
     random.shuffle(deck)
-    deck = deck[:20]
     return deck
 
+
 if __name__ == "__main__":
-    print(len(make_deck("Нава")))
-    print(len(make_deck("Яў")))
+
+    print(len(make_deck(DECKS["Яў"])))
+    print(len(make_deck(DECKS["Нава"])))

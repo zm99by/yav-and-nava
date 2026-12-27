@@ -1,4 +1,5 @@
 from deck import make_deck
+from starter_decks import DECKS
 
 class Player:
     def __init__(self, name, faction):
@@ -6,7 +7,7 @@ class Player:
         self.faction = faction
         self.hp = 30
         self.hand = []
-        self.deck = make_deck(faction)
+        self.deck = make_deck(DECKS[faction])
 
     def draw_card(self):
         if len(self.deck) > 0:

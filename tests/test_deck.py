@@ -9,3 +9,23 @@ def test_deck_yav_count():
 def test_deck_nava_count():
     deck = make_deck(DECKS["Нава"])
     assert len(deck) == 20
+
+def test_small_deck_is_rejected():
+    with pytest.raises(ValueError):
+        check_deck({"Хорт": 2}, "Яў")
+
+def test_too_many_copies():
+    with pytest.raises(ValueError):
+        check_deck({"Хорт": 20}, "Яў")
+
+def test_unknown_card():
+    with pytest.raises(ValueError, match="няма такой карты"):
+        check_deck({"Хортт": 20}, "Яў")
+
+def test_other_faction_is_rejected():
+    with pytest.raises(ValueError, match="нельга класці ў калоду іншай фракцыі"):
+            check_deck(DECKS["Нава"], "Яў")
+
+def test_card_is_legend():
+    with pytest.raises(ValueError, match="Заклятая можа быць толькi 1 Цмок"):
+            check_deck({"Цмок": 2, "Хорт": 18}, "Яў")

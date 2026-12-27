@@ -29,3 +29,14 @@ def test_other_faction_is_rejected():
 def test_card_is_legend():
     with pytest.raises(ValueError, match="Заклятая можа быць толькi 1 Цмок"):
             check_deck({"Цмок": 2, "Хорт": 18}, "Яў")
+
+def test_same_cards_every_game():
+    first = make_deck(DECKS["Яў"])
+    second = make_deck(DECKS["Яў"])
+    first_names = []
+    for ithem in first:
+        first_names.append(ithem.name)
+    second_names = []
+    for ithem in second:
+            second_names.append(ithem.name)
+    assert sorted(first_names) == sorted(second_names)

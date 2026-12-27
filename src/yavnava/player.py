@@ -24,6 +24,13 @@ class Player:
             if len(self.hand) <= 9:
                 self.hand.append(card)
 
+    def play_card(self, card):
+        if card.cost <= self.mana:
+            self.mana -= card.cost
+
+
+
+
 
 if __name__ == "__main__":
     vova = Player("Вова", "Яў")

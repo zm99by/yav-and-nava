@@ -127,17 +127,16 @@ One game rule = one test. No tests for card texts, `info()` or screen layout.
   `start_turn`, `play_card`, `board` (max 6 creatures), 2 mana tests (10 tests in total).
 - Task #11 (tests for `play_card`): PASSED review on 2026-12-31 (PR #17).
   3 `play_card` tests, 13 tests in total.
+- Task #12 (branch `task/12-validate-input`): PASSED CLI review on 2026-12-31, the design chat
+  has not reviewed the PR yet. PR title: `fix: validate play_card and deck input`.
+  Full board test, `play_card` ignores a card that is not in hand, clear error for an unknown
+  faction. 16 tests in total.
 - Backlog, in this order:
-  1. #12 (current), PR title `fix: validate play_card and deck input`. A failing test first
-     for each fix, except step a, which should be green right away:
-     a. Test: with 6 creatures on the board, the 7th stays in hand and mana is not spent.
-        No code change. I break the limit for a minute to see the test turn red.
-     b. Fix: `play_card` spends mana when the card is not in hand.
-     c. Fix: `check_deck` accepts a count of -1.
-     d. Fix: unknown faction raises `KeyError` instead of a clear error.
-  2. #13 first console screen: display code separate from game logic.
-  3. Before attacking the hero: write the base MVP rules in `docs/design.md`.
-  4. Then attacking the hero and winning at 0 HP, then a full turn.
+  1. #13 first console screen: display code separate from game logic.
+  2. Before attacking the hero: write the base MVP rules in `docs/design.md`.
+  3. Then attacking the hero and winning at 0 HP, then a full turn.
+  4. Phase 5, before player-made decks: `check_deck` accepts a count of -1 (the sum is 20,
+     but the real deck has 21 cards). A failing test first. Postponed by me on 2026-12-31.
 - Run tests with `pytest` from the repo root (virtual environment in `.venv`).
 - Session history and open questions: `docs/devlog.md`.
 

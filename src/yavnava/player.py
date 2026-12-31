@@ -11,6 +11,8 @@ class Player:
         self.hand = []
         self.max_mana = 0
         self.mana = 0
+        if faction not in DECKS:
+            raise ValueError(f"няма такой фракцыі: {faction}")
         check_deck(DECKS[faction], faction)
         self.deck = make_deck(DECKS[faction])
         self.board = []
@@ -28,6 +30,8 @@ class Player:
 
     def play_card(self, card):
         if isinstance(card,Creature) and len(self.board) >= 6:
+            return
+        if card not in self.hand:
             return
         if card.cost <= self.mana:
             self.mana -= card.cost

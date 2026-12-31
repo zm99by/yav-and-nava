@@ -127,12 +127,11 @@ One game rule = one test. No tests for card texts, `info()` or screen layout.
   `start_turn`, `play_card`, `board` (max 6 creatures), 2 mana tests (10 tests in total).
 - Task #11 (tests for `play_card`): PASSED review on 2026-12-31 (PR #17).
   3 `play_card` tests, 13 tests in total.
-- Task #12 (branch `task/12-validate-input`): PASSED CLI review on 2026-12-31, the design chat
-  has not reviewed the PR yet. PR title: `fix: validate play_card and deck input`.
+- Task #12 (validate input): PASSED review on 2026-12-31 (PR #18).
   Full board test, `play_card` ignores a card that is not in hand, clear error for an unknown
   faction. 16 tests in total.
 - Backlog, in this order:
-  1. #13 first console screen: display code separate from game logic.
+  1. #13 (current) first console screen: display code separate from game logic.
   2. Before attacking the hero: write the base MVP rules in `docs/design.md`.
   3. Then attacking the hero and winning at 0 HP, then a full turn.
   4. Phase 5, before player-made decks: `check_deck` accepts a count of -1 (the sum is 20,

@@ -133,11 +133,13 @@ One game rule = one test. No tests for card texts, `info()` or screen layout.
      a. Test: with 6 creatures on the board, the 7th stays in hand and mana is not spent.
         No code change. I break the limit for a minute to see the test turn red.
      b. Fix: `play_card` spends mana when the card is not in hand.
-     c. Fix: `check_deck` accepts a count of -1.
+     c. Moved to phase 5, see the last backlog item.
      d. Fix: unknown faction raises `KeyError` instead of a clear error.
   2. #13 first console screen: display code separate from game logic.
   3. Before attacking the hero: write the base MVP rules in `docs/design.md`.
   4. Then attacking the hero and winning at 0 HP, then a full turn.
+  5. Phase 5, before player-made decks: `check_deck` accepts a count of -1 (the sum is 20,
+     but the real deck has 21 cards). A failing test first. Postponed by me on 2026-12-31.
 - Run tests with `pytest` from the repo root (virtual environment in `.venv`).
 - Session history and open questions: `docs/devlog.md`.
 

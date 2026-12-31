@@ -1,5 +1,6 @@
 from player import Player
 from models import Creature, Spell
+import pytest
 
 def test_first_turn_gives_one_mana():
     vova = Player("Вова", "Яў")
@@ -59,7 +60,6 @@ def test_playing_creature_stays_in_hand_full_board():
 
 
 def test_playing_if_card_not_in_hand():
-
     foo = Creature(name="foo", legend=False, faction="Нава", kind="дух", cost=2, atk=2, hp=2, text="foo", lore="bar", in_deck=True)
     nine = Player("Ніна", "Нава")
     nine.mana = 3
@@ -67,3 +67,7 @@ def test_playing_if_card_not_in_hand():
     assert nine.mana == 3
     assert len(nine.hand) == 0
     assert len(nine.board) == 0
+
+def test_unknown_faction():
+    with pytest.raises(ValueError, match="няма такой фракцыі"):
+        nine = Player("Ніна", "Нава2")

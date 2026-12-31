@@ -103,6 +103,17 @@ One task = 30–90 minutes. The next task comes only after the current one passe
 Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`),
 one branch per task (`task/00-scaffold`), PR into `main`.
 
+## Sync with the design chat
+- Two mentors: you (CLI) give tasks and help while I code. The chat does game design,
+  architecture and review of open PRs. The chat sees only what is pushed to GitHub.
+- Only the CLI numbers tasks.
+- Session start: `git pull`, read "Current progress" and the last entry in `docs/devlog.md`.
+- Session end: remind me to update the devlog and "Current progress", commit and push the
+  branch, even if the task is not finished.
+- A task is merged only after the chat has reviewed the open PR.
+- PR titles follow Conventional Commits (`test:`, `feat:`, `fix:`, `docs:`).
+- If you and the chat disagree, show me both options. I decide.
+
 ## Current progress
 - Tasks #0–#7: PASSED review, merged into `main` (scaffold, card data, classes, inheritance,
   `make_card`, combat, deck, `Player`).
@@ -111,7 +122,13 @@ one branch per task (`task/00-scaffold`), PR into `main`.
 - Task #10 ("Легендарная" renamed to "Заклятая"): merged on 2026-12-27 (PR #14).
 - Task #8 (branch `task/08-play-card`): PASSED review on 2026-12-27.
   `start_turn`, `play_card`, `board` (max 6 creatures), 2 mana tests (10 tests in total).
-- Next: a test for `play_card`, then attacking the hero and winning at 0 HP, then a full turn.
+- Backlog, in this order:
+  1. #11 tests for `play_card` (current).
+  2. #12 fix: `play_card` spends mana when the card is not in hand; `check_deck` accepts
+     a count of -1; unknown faction raises `KeyError`. A failing test first for each one.
+  3. #13 first console screen: display code separate from game logic.
+  4. Before attacking the hero: write the base MVP rules in `docs/design.md`.
+  5. Then attacking the hero and winning at 0 HP, then a full turn.
 - Run tests with `pytest` from the repo root (virtual environment in `.venv`).
 - Session history and open questions: `docs/devlog.md`.
 

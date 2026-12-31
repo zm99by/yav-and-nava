@@ -33,7 +33,7 @@ def test_playing_spell():
     assert len(nine.hand) == 0
     assert len(nine.board) == 0
 
-def test_playing_creature_puts_it_on_board_low_mana():
+def test_playing_creature_stays_in_hand_low_mana():
 
     foo = Creature(name="foo", legend=False, faction="Нава", kind="дух", cost=2, atk=2, hp=2, text="foo", lore="bar", in_deck=True)
     nine = Player("Ніна", "Нава")

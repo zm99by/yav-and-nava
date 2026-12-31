@@ -103,6 +103,9 @@ One task = 30–90 minutes. The next task comes only after the current one passe
 Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`),
 one branch per task (`task/00-scaffold`), PR into `main`.
 
+## Testing rule
+One game rule = one test. No tests for card texts, `info()` or screen layout.
+
 ## Sync with the design chat
 - Two mentors: you (CLI) give tasks and help while I code. The chat does game design,
   architecture and review of open PRs. The chat sees only what is pushed to GitHub.
@@ -122,15 +125,19 @@ one branch per task (`task/00-scaffold`), PR into `main`.
 - Task #10 ("Легендарная" renamed to "Заклятая"): merged on 2026-12-27 (PR #14).
 - Task #8 (branch `task/08-play-card`): PASSED review on 2026-12-27.
   `start_turn`, `play_card`, `board` (max 6 creatures), 2 mana tests (10 tests in total).
+- Task #11 (tests for `play_card`): PASSED review on 2026-12-31 (PR #17).
+  3 `play_card` tests, 13 tests in total.
 - Backlog, in this order:
-  1. #11 tests for `play_card` (current, branch `task/11-test-play-card`): 3 tests done,
-     13 tests in total. Left: rename the low mana test, open the PR.
-     The full board rule (max 6 creatures) has no test yet.
-  2. #12 fix: `play_card` spends mana when the card is not in hand; `check_deck` accepts
-     a count of -1; unknown faction raises `KeyError`. A failing test first for each one.
-  3. #13 first console screen: display code separate from game logic.
-  4. Before attacking the hero: write the base MVP rules in `docs/design.md`.
-  5. Then attacking the hero and winning at 0 HP, then a full turn.
+  1. #12 (current), PR title `fix: validate play_card and deck input`. A failing test first
+     for each fix, except step a, which should be green right away:
+     a. Test: with 6 creatures on the board, the 7th stays in hand and mana is not spent.
+        No code change. I break the limit for a minute to see the test turn red.
+     b. Fix: `play_card` spends mana when the card is not in hand.
+     c. Fix: `check_deck` accepts a count of -1.
+     d. Fix: unknown faction raises `KeyError` instead of a clear error.
+  2. #13 first console screen: display code separate from game logic.
+  3. Before attacking the hero: write the base MVP rules in `docs/design.md`.
+  4. Then attacking the hero and winning at 0 HP, then a full turn.
 - Run tests with `pytest` from the repo root (virtual environment in `.venv`).
 - Session history and open questions: `docs/devlog.md`.
 

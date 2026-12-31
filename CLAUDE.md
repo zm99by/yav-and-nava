@@ -123,7 +123,8 @@ one branch per task (`task/00-scaffold`), PR into `main`.
 - Task #8 (branch `task/08-play-card`): PASSED review on 2026-12-27.
   `start_turn`, `play_card`, `board` (max 6 creatures), 2 mana tests (10 tests in total).
 - Backlog, in this order:
-  1. #11 tests for `play_card` (current).
+  1. #11 tests for `play_card` (current, branch `task/11-test-play-card`): 3 of 4 tests done,
+     13 tests in total. Left: the full board test, rename the low mana test, open the PR.
   2. #12 fix: `play_card` spends mana when the card is not in hand; `check_deck` accepts
      a count of -1; unknown faction raises `KeyError`. A failing test first for each one.
   3. #13 first console screen: display code separate from game logic.

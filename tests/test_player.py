@@ -43,3 +43,16 @@ def test_playing_creature_stays_in_hand_low_mana():
     assert nine.mana == 1
     assert len(nine.hand) == 1
     assert len(nine.board) == 0
+
+def test_playing_creature_stays_in_hand_full_board():
+
+    foo = Creature(name="foo", legend=False, faction="Нава", kind="дух", cost=2, atk=2, hp=2, text="foo", lore="bar", in_deck=True)
+    nine = Player("Ніна", "Нава")
+    nine.hand.append(foo)
+    nine.mana = 2
+    for i in range(6):
+        nine.board.append(foo)
+    nine.play_card(foo)
+    assert nine.mana == 2
+    assert len(nine.hand) == 1
+    assert len(nine.board) == 6

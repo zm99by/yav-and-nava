@@ -62,7 +62,6 @@ def test_playing_if_card_not_in_hand():
 
     foo = Creature(name="foo", legend=False, faction="Нава", kind="дух", cost=2, atk=2, hp=2, text="foo", lore="bar", in_deck=True)
     nine = Player("Ніна", "Нава")
-    nine.hand.append(foo)
     nine.mana = 3
     nine.play_card(foo)
     assert nine.mana == 3

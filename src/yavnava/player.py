@@ -29,6 +29,8 @@ class Player:
     def play_card(self, card):
         if isinstance(card,Creature) and len(self.board) >= 6:
             return
+        if card not in self.hand:
+            return
         if card.cost <= self.mana:
             self.mana -= card.cost
             self.hand.remove(card)
